@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple Watch Landing Page</title>
+    <link
+      rel="stylesheet"
+      href="https://unicons.iconscout.com/release/v4.2.0/css/line.css"
+    />
+    <link rel="stylesheet" href="stylesheet.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">
+            <i class="uil uil-apple"></i>
+          </div>
+          <ul class="nav-list">
+            <li>
+              <a href="#">HOME</a>
+            </li>
+            <li>
+              <a href="#">PRODUCTS</a>
+            </li>
+            <li>
+              <a href="#">CONTACT US</a>
+            </li>
+            <li>
+              <a href="#"><i class="uil uil-search"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="uil uil-shopping-bag"></i></a>
+            </li>
+            <li>
+              <a href="#" class="btn">SIGN IN</a>
+            </li>
+          </ul>
+
+          <!-- Hamburger toggler (hidden on desktop) -->
+          <button class="nav-toggler" id="navToggler" aria-label="Toggle navigation">
+            <i class="uil uil-bars" id="togglerIcon"></i>
+          </button>
+        </nav>
+        <section>
+          <div class="left">
+            <h2>Apple Watch</h2>
+            <h1>SERIES 9</h1>
+            <p class="price">From $399 or $33/month for 12 months</p>
+            <p>
+              The future of health is on your wrist. With powerful features to
+              help you stay active, healthy, and connected.
+              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet saepe sapiente excepturi earum quae unde!
+            </p>
+            <a href="#" class="btn">ADD TO CART</a>
+          </div>
+          <div class="right">
+            <div class="background"></div>
+            <div class="image">
+              <img src="image/pngegg.png" alt="hero-image" />
+            </div>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <script>
+      const toggler = document.getElementById('navToggler');
+      const navList = document.querySelector('.nav-list');
+      const togglerIcon = document.getElementById('togglerIcon');
+
+      toggler.addEventListener('click', () => {
+        navList.classList.toggle('nav-open');
+        // Swap between hamburger and close icon
+        const isOpen = navList.classList.contains('nav-open');
+        togglerIcon.className = isOpen ? 'uil uil-times' : 'uil uil-bars';
+      });
+
+      // Close menu when a nav link is clicked
+      navList.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navList.classList.remove('nav-open');
+          togglerIcon.className = 'uil uil-bars';
+        });
+      });
+    </script>
+  </body>
+</html>
